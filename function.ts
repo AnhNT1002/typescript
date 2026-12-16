@@ -30,16 +30,21 @@
 // const result3 = checkPayment(0, (n) => n === 0);
 
 // Xử lý giá dịch vụ qua 2 bước
-function processPrice(
-    price: number,
-    discount: (n: number) => number,
-    tax: (n: number) => number
-): number {
-    return tax(discount(price));
+// function processPrice(
+//     price: number,
+//     discount: (n: number) => number,
+//     tax: (n: number) => number
+// ): number {
+//     return tax(discount(price));
+// }
+// const result = processPrice(
+//     10000000,
+//     (n) => n * 0.9,
+//     (n) => n * 1.08
+// );
+// console.log(result);
+
+function tinhTienSauGiam(price: number, discount: number): number {
+    return price * (1 - discount);
 }
-const result = processPrice(
-    10000000,
-    (n) => n * 0.9,
-    (n) => n * 1.08
-);
-console.log(result);
+console.log(tinhTienSauGiam(10000000, 0.2));
