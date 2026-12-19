@@ -44,7 +44,42 @@
 // );
 // console.log(result);
 
-function tinhTienSauGiam(price: number, discount: number): number {
-    return price * (1 - discount);
+// function tinhTienSauGiam(price: number, discount: number): number {
+//     return price * (1 - discount);
+// }
+// console.log(tinhTienSauGiam(10000000, 0.2));
+
+// function getDebt(total: number, paid: number): number {
+//     const debt = total - paid;
+//     if (paid >= total) {
+//         return 0;
+//     } else {
+//         return debt;
+//     }
+// }
+
+// console.log(getDebt(10000000, 6000000));
+// console.log(getDebt(8000000, 3000000));
+// console.log(getDebt(10000000, 6000000));
+// console.log(getDebt(5000000, 5000000));
+// console.log(getDebt(5000000, 7000000));
+// console.log(getDebt(3000000, 0));
+
+// tính % dung lượng sử dụng
+function getDiskStatus(totalCapacity: number, usedCapacity: number): string {
+    const status = (usedCapacity / totalCapacity) * 100;
+    if (status < 80) {
+        return "Bình thường";
+    } else if (status >= 80 && status < 90) {
+        return "Cảnh báo";
+    } else {
+        return "Nguy hiểm";
+    }
 }
-console.log(tinhTienSauGiam(10000000, 0.2));
+
+console.log(getDiskStatus(50, 30));
+console.log(getDiskStatus(50, 40));
+console.log(getDiskStatus(50, 43));
+console.log(getDiskStatus(50, 45));
+console.log(getDiskStatus(100, 95));
+console.log(getDiskStatus(100, 0));
