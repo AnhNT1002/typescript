@@ -65,21 +65,42 @@
 // console.log(getDebt(5000000, 7000000));
 // console.log(getDebt(3000000, 0));
 
-// tính % dung lượng sử dụng
-function getDiskStatus(totalCapacity: number, usedCapacity: number): string {
-    const status = (usedCapacity / totalCapacity) * 100;
-    if (status < 80) {
-        return "Bình thường";
-    } else if (status >= 80 && status < 90) {
-        return "Cảnh báo";
+// // tính % dung lượng sử dụng
+// function getDiskStatus(totalCapacity: number, usedCapacity: number): string {
+//     const status = (usedCapacity / totalCapacity) * 100;
+//     if (status < 80) {
+//         return "Bình thường";
+//     } else if (status >= 80 && status < 90) {
+//         return "Cảnh báo";
+//     } else {
+//         return "Nguy hiểm";
+//     }
+// }
+
+// console.log(getDiskStatus(50, 30));
+// console.log(getDiskStatus(50, 40));
+// console.log(getDiskStatus(50, 43));
+// console.log(getDiskStatus(50, 45));
+// console.log(getDiskStatus(100, 95));
+// console.log(getDiskStatus(0, 0));
+
+function getFinalPrice(price: number, quantity: number) {
+    if (price <= 0 || quantity <= 0) {
+        return 0;
     } else {
-        return "Nguy hiểm";
+        const total = price * quantity;
+        if (total < 5000000) return total;
+        if (total < 10000000) return total * (1 - 0.5);
+        if (total < 20000000) return total * (1 - 0.1);
+        return total * (1 - 0.15);
     }
 }
 
-console.log(getDiskStatus(50, 30));
-console.log(getDiskStatus(50, 40));
-console.log(getDiskStatus(50, 43));
-console.log(getDiskStatus(50, 45));
-console.log(getDiskStatus(100, 95));
-console.log(getDiskStatus(100, 0));
+console.log(getFinalPrice(2000000, 2));
+console.log(getFinalPrice(2500000, 2));
+console.log(getFinalPrice(3000000, 3));
+console.log(getFinalPrice(2500000, 4));
+console.log(getFinalPrice(5000000, 4));
+console.log(getFinalPrice(-500000, 2));
+console.log(getFinalPrice(2500000, 0));
+console.log(getFinalPrice(0, 3));
